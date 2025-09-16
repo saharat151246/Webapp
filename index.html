@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANNGRU</title>
+<link href="https://fonts.googleapis.com/css2?family=Felipa&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ["Felipa", "serif"],
+        },
+      },
+    },
+  }
+</script>
+</head>
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<header class="bg-yellow-500 text-white p-4 flex justify-between items-center shadow-md sticky top-0 z-50">
+  <button id="hamburger-btn" class="text-2xl">☰</button>
+  <button id="home-btn" class="text-2xl font-bold">🏠 BANNGRU</button>
+  <div>
+    <button id="cart-btn" class="relative">
+      🛒
+      <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-60 bg-white p-4 shadow-md h-screen sticky top-0 transform -translate-x-full transition-transform duration-300 z-40">
+    <h2 class="font-bold text-lg mb-4">หมวดหมู่</h2>
+    <ul id="category-list" class="space-y-2">
+      <li><button class="category-btn w-full text-left px-2 py-1 hover:bg-yellow-100 rounded" data-category="อาหาร">อาหาร</button></li>
+      <li><button class="category-btn w-full text-left px-2 py-1 hover:bg-yellow-100 rounded" data-category="เครื่องดื่ม">เครื่องดื่ม</button></li>
+      <li><button class="category-btn w-full text-left px-2 py-1 hover:bg-yellow-100 rounded" data-category="เบียร์">เบียร์</button></li>
+      <li><button class="category-btn w-full text-left px-2 py-1 hover:bg-yellow-100 rounded" data-category="เหล้า">เหล้า</button></li>
+      <li><button class="category-btn w-full text-left px-2 py-1 hover:bg-yellow-100 rounded" data-category="ของทานเล่น">ของทานเล่น</button></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6 space-y-6" id="main-content">
+
+    <!-- Home Sections -->
+    <div id="home-sections">
+      <!-- เมนูแนะนำ -->
+      <section class="p-6 bg-white shadow-md rounded mb-6">
+        <h2 class="text-xl font-bold mb-4 text-yellow-600">🍴 เมนูแนะนำ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="bg-gray-50 p-4 rounded shadow hover:shadow-lg">
+            <img src="https://recipe-admin.ajinomoto.co.th/upload/media/recipe/2/1023/44cfcd33-88c5-488e-9c64-affc55a416b6.webp" class="w-full h-32 object-cover rounded mb-2">
+            <h3 class="font-bold">ข้าวผัด</h3>
+            <p class="text-gray-600">ราคา 50 บาท</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded shadow hover:shadow-lg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVy_veuicqjUF2_ym8alon0j8iosY4MtRPmw&s" class="w-full h-32 object-cover rounded mb-2">
+            <h3 class="font-bold">ส้มตำ</h3>
+            <p class="text-gray-600">ราคา 50 บาท</p>
+          </div>
+          <div class="bg-gray-50 p-4 rounded shadow hover:shadow-lg">
+            <img src="https://vinsure.viriyah.co.th/getattachment/4127e9a5-098d-4ac1-bc24-f640b4ec701e/French-Fries-top.jpg" class="w-full h-32 object-cover rounded mb-2">
+            <h3 class="font-bold">เฟรนฟราย</h3>
+            <p class="text-gray-600">ราคา 50 บาท</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- โปรโมชั่น -->
+      <section class="p-6 bg-yellow-100 shadow-md rounded">
+        <h2 class="text-xl font-bold mb-4 text-yellow-700">🔥 โปรโมชั่นพิเศษ</h2>
+        <ul class="list-disc list-inside text-gray-700 space-y-2">
+          <li>ซื้อเบียร์ช้าง 3 ขวด เพียง 250 บาท (ปกติ 270 บาท)</li>
+          <li>สั่งอาหารครบ 300 บาท ส่งฟรี!</li>
+          <li>ทุกวันศุกร์ ลด 10% สำหรับเครื่องดื่มทุกชนิด</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Product Grid -->
+    <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></section>
+
+  </main>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cart-panel" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+  <div class="flex justify-between items-center p-4 border-b">
+    <h2 class="font-bold text-lg">ตะกร้าสินค้า</h2>
+    <button id="close-cart" class="text-red-500 text-xl">✖</button>
+  </div>
+  <div id="cart-items" class="p-4 space-y-4 overflow-y-auto h-[calc(100%-120px)]"></div>
+  <div class="p-4 border-t">
+    <p id="cart-total" class="font-bold text-lg mb-2">รวม: 0 บาท</p>
+    <button class="w-full bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">สั่งซื้อ</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  { name: 'ส้มตำ', category: 'อาหาร', price: 50, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVy_veuicqjUF2_ym8alon0j8iosY4MtRPmw&s' },
+  { name: 'เบียร์ช้าง', category: 'เบียร์', price: 90, image: 'https://www.sarakadee.com/wp-content/uploads/third-elephant01.jpg' },
+  { name: 'โค้ก', category: 'เครื่องดื่ม', price: 20, image: 'https://gda.thai-tba.or.th/wp-content/uploads/2018/07/coke-full-red-245-ml-hires.png' },
+  { name: 'เฟรนฟราย', category: 'ของทานเล่น', price: 50, image: 'https://vinsure.viriyah.co.th/getattachment/4127e9a5-098d-4ac1-bc24-f640b4ec701e/French-Fries-top.jpg' },
+  { name: 'แสงโสม', category: 'เหล้า', price: 400, image: 'https://image.makewebcdn.com/makeweb/m_1920x0/zlcC93lFt/0/%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B9%82%E0%B8%AA%E0%B8%A1.png?v=202405291424' },
+  { name: 'ทอดมัน', category: 'ของทานเล่น', price: 50, image: 'https://www.pim.in.th/images/all-side-dish-fish/fish-cake/spicy-fish-cake-03.jpg' },
+  { name: 'เบียร์ลีโอ', category: 'เบียร์', price: 70, image: 'https://mpics.mgronline.com/pics/Images/556000008264801.JPEG' },
+  { name: 'เบียร์สิงห์', category: 'เบียร์', price: 80, image: 'https://i0.wp.com/www.himmapan.com/images/img_sm_line_bunturajasri.jpg' },
+  { name: 'น้ำแดง(แฟนต้า)', category: 'เครื่องดื่ม', price: 20, image: 'https://gourmetmarketthailand.com/_next/image?url=https%3A%2F%2Fmedia-stark.gourmetmarketthailand.com%2Fproducts%2Fcover%2F8851959141175-1-1725941483.787.webp&w=1200&q=75' },
+  { name: 'น้ำเปล่า', category: 'เครื่องดื่ม', price: 15, image: 'https://fit-d.com/uploads/food/743665bee635b19dff1df66cc0676a4d.jpg' },
+  { name: 'ข้าวผัด', category: 'อาหาร', price: 50, image: 'https://recipe-admin.ajinomoto.co.th/upload/media/recipe/2/1023/44cfcd33-88c5-488e-9c64-affc55a416b6.webp' },
+  { name: 'รีเจนซี', category: 'เหล้า', price: 650, image: 'https://f.ptcdn.info/078/081/000/rxhgfr1dv35aR1wg8Wjee-o.jpg' },
+  { name: 'เอ็นไก่ทอด', category: 'ของทานเล่น', price: 70, image: 'https://img.thaicdn.net/u/surauch/movie4/EN00.jpg'},
+];
+
+const homeSections = document.getElementById('home-sections');
+const productGrid = document.getElementById('product-grid');
+const cartCount = document.getElementById('cart-count');
+const cartPanel = document.getElementById('cart-panel');
+const cartItems = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const sidebar = document.getElementById('sidebar');
+let cart = [];
+
+hamburgerBtn.addEventListener('click', () => {
+  sidebar.classList.toggle('-translate-x-full');
+});
+
+function displayProducts(category = null) {
+  if(category){
+    homeSections.classList.add('hidden');
+  } else {
+    homeSections.classList.remove('hidden');
+  }
+  productGrid.innerHTML = '';
+  const filtered = category ? products.filter(p => p.category === category) : products;
+  filtered.forEach(product => {
+    const div = document.createElement('div');
+    div.className = 'bg-white p-4 rounded shadow hover:shadow-lg flex flex-col justify-between';
+    div.innerHTML = `
+      <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover rounded mb-2">
+      <h3 class="font-bold text-lg mb-2">${product.name}</h3>
+      <p class="text-gray-700 mb-2">ราคา: ${product.price} บาท</p>
+      <button class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 add-cart-btn">เพิ่มลงตะกร้า</button>
+    `;
+    div.querySelector('.add-cart-btn').addEventListener('click', () => {
+      cart.push(product);
+      updateCart();
+    });
+    productGrid.appendChild(div);
+  });
+}
+
+function updateCart() {
+  cartCount.textContent = cart.length;
+  cartItems.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price;
+    const div = document.createElement('div');
+    div.className = 'flex justify-between items-center border-b pb-2';
+    div.innerHTML = `
+      <div>
+        <p class="font-bold">${item.name}</p>
+        <p class="text-sm text-gray-600">${item.price} บาท</p>
+      </div>
+      <button class="text-red-500 remove-btn">ลบ</button>
+    `;
+    div.querySelector('.remove-btn').addEventListener('click', () => {
+      cart.splice(index, 1);
+      updateCart();
+    });
+    cartItems.appendChild(div);
+  });
+  cartTotal.textContent = `รวม: ${total} บาท`;
+}
+
+document.querySelectorAll('.category-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    displayProducts(btn.dataset.category);
+  });
+});
+
+document.getElementById('home-btn').addEventListener('click', () => {
+  displayProducts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('cart-btn').addEventListener('click', () => {
+  cartPanel.classList.remove('translate-x-full');
+  updateCart();
+});
+
+document.getElementById('close-cart').addEventListener('click', () => {
+  cartPanel.classList.add('translate-x-full');
+});
+</script>
+
+</body>
+</html>
